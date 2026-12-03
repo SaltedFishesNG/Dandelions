@@ -32,7 +32,9 @@
         };
     in
     {
-      nixosConfigurations = builtins.mapAttrs (_: mkSystem null) cluster.nodes;
+      legacyPackages = builtins.mapAttrs (system: pkgs: {
+        nixosConfigurations = builtins.mapAttrs (_: mkSystem system) cluster.nodes;
+      }) nixpkgs.legacyPackages;
       packages = builtins.mapAttrs (system: pkgs: {
         diskoImage = (mkSystem system cluster.nodes.Image).config.system.build.diskoImages;
         iso = (mkSystem system cluster.nodes.iso).config.system.build.isoImage;

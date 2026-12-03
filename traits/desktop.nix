@@ -24,6 +24,9 @@
         waypipe
         wezterm
         xwayland-satellite
+        (pkgs.linkFarm "desktop-mime-defaults" {
+          "share/applications/mimeapps.list" = config.environment.etc."xdg/mimeapps.list".source;
+        })
       ];
 
       programs = {

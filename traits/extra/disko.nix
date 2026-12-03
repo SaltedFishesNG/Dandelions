@@ -112,7 +112,7 @@
     {
       imports = [ inputs.disko.nixosModules.disko ];
 
-      disko.imageBuilder = lib.mkIf (system != null) {
+      disko.imageBuilder = lib.mkIf (builtins.hasAttr system inputs.nixpkgs.legacyPackages) {
         enableBinfmt = true;
         pkgs = inputs.nixpkgs.legacyPackages.${system};
         kernelPackages = inputs.nixpkgs.legacyPackages.${system}.linuxPackages_latest;

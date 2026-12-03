@@ -22,6 +22,7 @@
           nix-output-monitor
           p7zip
           parted
+          rom
           tree
           unrar-free
           unzip
@@ -67,7 +68,6 @@
             log.date = "iso8601";
             merge.autoStash = true;
             pull.autoStash = true;
-            pull.rebase = true;
             rebase.autoStash = true;
             safe.directory = "*";
           }

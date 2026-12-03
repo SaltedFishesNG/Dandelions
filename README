@@ -1,12 +1,9 @@
 Install NixOS
-    $ git clone --depth 1 <repo>
-    $ cd Dandelions
-    $ sudo nixos-generate-config --no-filesystems --show-hardware-config > ./platform/foo.nix
-    $ vim ./nodes/Gamma.nix
-    $ vim ./traits/secrets.nix
-    $ sudo nix-shell -p disko --run "disko -m destroy,format,mount -f .#Gamma"
-    $ sudo nixos-install --flake .#Gamma
-    $ sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=0+7 /dev/disk/by-uuid/<YOUR-PARTITION-UUID>
-    $ reboot
+    # nixos-generate-config --no-filesystems --show-hardware-config > ./platform/foo.nix
+    Edit ./nodes/Gamma.nix and ./traits/secrets.nix
+    # nix-shell -p disko --run "disko -m destroy,format,mount -f .#Gamma"
+    # nixos-install --flake .#Gamma
+    # systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=0+7 /dev/disk/by-uuid/<YOUR-PARTITION-UUID>
+    # reboot
 
 If the Failed to start Import ZFS pool, boot with the zfs_force=1 option as a kernel parameter. You should only need to do this once.

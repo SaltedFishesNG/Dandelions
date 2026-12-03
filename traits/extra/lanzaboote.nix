@@ -7,7 +7,6 @@
       boot.loader = {
         grub.enable = lib.mkForce false;
         limine.enable = lib.mkForce false;
-        refind.enable = lib.mkForce false;
         systemd-boot.enable = lib.mkForce false;
       };
 
