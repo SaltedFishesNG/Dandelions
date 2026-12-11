@@ -19,7 +19,6 @@
         papirus-icon-theme
         pavucontrol
         swaybg
-        swaylock
         waybar
         waypipe
         wezterm
@@ -64,20 +63,37 @@
         };
       };
 
-      systemd.user.services.swayidle = {
-        description = "Idle manager for Wayland";
-        partOf = [ "graphical-session.target" ];
-        after = [ "graphical-session.target" ];
-        serviceConfig = {
-          Type = "simple";
-          ExecStart = ''
-            ${lib.getExe pkgs.swayidle} -w  \
-              timeout 365 '${lib.getExe pkgs.niri} msg action power-off-monitors' \
-              timeout 600 '${pkgs.systemd}/bin/systemctl suspend-then-hibernate' \
-              before-sleep '${lib.getExe pkgs.playerctl} pause -a' \
-              before-sleep '${lib.getExe pkgs.swaylock} -Fi ~/Pictures/lock.png '
+      systemd.user.services = rec {
+        swayidle = {
+          description = "Wayland idle timeout manager";
+          partOf = [ "graphical-session.target" ];
+          after = [ "graphical-session.target" ];
+          wantedBy = [ "graphical-session.target" ];
+          serviceConfig = {
+            Type = "simple";
+            ExecStart = ''
+              ${lib.getExe pkgs.swayidle} -w \
+                timeout 365 '${lib.getExe pkgs.niri} msg action power-off-monitors' \
+                timeout 600 '${pkgs.systemd}/bin/systemctl suspend-then-hibernate'
+            '';
+            Restart = "on-failure";
+          };
+        };
+        swayidle-before-sleep = swayidle // {
+          serviceConfig.ExecStart = ''
+            ${lib.getExe pkgs.swayidle} -w before-sleep '${lib.getExe pkgs.playerctl} pause -a' \
+              before-sleep '${pkgs.systemd}/bin/systemctl --user start swaylock.service'
           '';
-          Restart = "on-failure";
+        };
+        swaylock = {
+          description = "Wayland screen locker";
+          partOf = [ "graphical-session.target" ];
+          after = [ "graphical-session.target" ];
+          serviceConfig = {
+            Type = "forking";
+            ExecStart = "${lib.getExe pkgs.swaylock} -Fi %h/Pictures/lock.png";
+            Restart = "no";
+          };
         };
       };
 
