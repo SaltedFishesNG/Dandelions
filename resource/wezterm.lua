@@ -14,10 +14,12 @@ config.keys = {
     {
         key = 'Backspace',
         mods = 'CTRL',
-        action = wezterm.action.SendKey {
-            key = 'w',
-            mods = 'CTRL',
-        },
+        action = wezterm.action.SendString '\x1b[127;5u',
+    },
+    {
+        key = 'Backspace',
+        mods = 'SHIFT',
+        action = wezterm.action.SendString '\x1b[127;2u',
     },
 }
 

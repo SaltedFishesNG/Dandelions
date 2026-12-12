@@ -1,8 +1,7 @@
 // https://niri-wm.github.io/niri/
 
 spawn-at-startup "swaybg" "--image=Pictures/background.png" "--mode=fill"
-spawn-at-startup "systemctl" "start" "--user" "swayidle" "waybar" "nm-applet" "app-blueman@autostart"
-spawn-at-startup "systemctl" "restart" "--user" "app-org.fcitx.Fcitx5@autostart"
+spawn-at-startup "systemctl" "--user" "start" "waybar.service"
 
 environment {
     QT_QPA_PLATFORMTHEME "gtk3"
@@ -121,7 +120,7 @@ input {
 binds {
     Mod+T       { spawn "wezterm"; }
     Mod+D       { spawn "fuzzel"; }
-    Super+Alt+L { spawn "swaylock" "-F" "--image=Pictures/lock.png"; }
+    Super+Alt+L { spawn "systemctl" "--user" "start" "swaylock.service"; }
 
     Print      { screenshot; }
     Ctrl+Print { screenshot-screen; }

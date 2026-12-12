@@ -60,10 +60,7 @@
         shellAbbrs = {
           sudo = lib.mkIf (!cfg.sudo-rs.enable) "doas";
         };
-        interactiveShellInit = ''
-          set fish_color_command blue
-          bind ctrl-w backward-kill-bigword
-        '';
+        interactiveShellInit = "set fish_color_command blue";
       };
 
       security = {
@@ -140,11 +137,11 @@
             "ca-derivations"
             "pipe-operators"
           ];
+          extra-substituters = [ "https://nix-community.cachix.org" ];
+          extra-trusted-public-keys = [ "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=" ];
           flake-registry = "${inputs.flake-registry}/flake-registry.json";
           pure-eval = true;
           stalled-download-timeout = 15;
-          substituters = [ "https://nix-community.cachix.org" ];
-          trusted-public-keys = [ "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=" ];
           use-cgroups = true;
           warn-dirty = false;
         };

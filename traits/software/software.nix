@@ -35,7 +35,6 @@
           fractal
           # ladybird
           mpv
-          obs-studio
           qbittorrent
           signal-desktop
           thunderbird
@@ -97,6 +96,12 @@
         vim = {
           enable = true;
           defaultEditor = true;
+        };
+      }
+      // lib.optionalAttrs node.schema.software.extra {
+        obs-studio = {
+          enable = true;
+          enableVirtualCamera = true;
         };
       };
 
