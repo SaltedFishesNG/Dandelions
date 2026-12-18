@@ -1,0 +1,6 @@
+Install NixOS
+    # nixos-generate-config --no-filesystems --show-hardware-config > ./hardware.nix
+    Edit ./modules/disko.nix
+    # nix-shell -p disko --run "disko -m destroy,format,mount ./modules/disko.nix"
+    # ixos-install --flake .#NixOS
+    # reboot
